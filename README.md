@@ -1,37 +1,37 @@
-# Дипломный проект: Интернет-магазин (Next.js + PHP REST API)
+# Diploma project: Online store (Next.js + PHP REST API)
 
 ---
 
-## Содержание
-- [Возможности](#возможности)
-- [Стек технологий](#стек-технологий)
-- [Архитектура](#архитектура)
-- [Структура репозитория](#структура-репозитория)
-- [Требования](#требования)
-- [Запуск проекта](#запуск-проекта)
-  - [1) База данных (MySQL)](#1-база-данных-mysql)
+## Contents
+- [Features](#features)
+- [Technology stack](#technology-stack)
+- [Architecture](#architecture)
+- [Repository structure](#repository-structure)
+- [Requirements](#requirements)
+- [Running the project](#running-the-project)
+  - [1) Database (MySQL)](#1-database-mysql)
   - [2) Backend (PHP API)](#2-backend-php-api)
   - [3) Frontend (Nextjs)](#3-frontend-nextjs)
-- [Переменные окружения](#переменные-окружения)
-- [Роли и доступ](#роли-и-доступ)
-- [API (кратко)](#api-кратко)
-- [Скрипты и команды](#скрипты-и-команды)
-- [Сборка и деплой](#сборка-и-деплой)
+- [Environment variables](#environment-variables)
+- [Roles and access](#roles-and-access)
+- [API (briefly)](#api-briefly)
+- [Scripts and commands](#scripts-and-commands)
+- [Build and deploy](#build-and-deploy)
 
 ---
 
-## Возможности
-- Каталог товаров: список, карточка товара, изображения, цена, описание, категория.
-- Категории: дерево/список категорий.
-- Корзина: добавление/удаление товаров, изменение количества, пересчёт итогов.
-- Оформление заказа и сохранение заказов в БД.
-- Авторизация/регистрация пользователя.
-- Ролевая модель доступа.
-- Административные операции: управление товарами/категориями/заказами.
+## Features
+- Product catalog: list, product card, images, price, description, category.
+- Categories: tree/list of categories.
+- Cart: adding/removing products, changing quantity, recalculating totals.
+- Checkout and saving orders to the DB.
+- User authorization/registration.
+- Role-based access model.
+- Administrative operations: managing products/categories/orders.
 
 ---
 
-## Стек технологий
+## Technology stack
 **Frontend**
 - Next.js (React, App Router)
 - TypeScript
@@ -44,46 +44,46 @@
 
 ---
 
-## Архитектура
-- **Next.js** отвечает за пользовательский интерфейс, маршрутизацию страниц и взаимодействие с API.
-- **PHP REST API** реализует бизнес-логику и предоставляет эндпоинты для товаров, категорий, корзины, заказов и авторизации.
-- **MySQL** хранит бизнес-сущности (пользователи, товары, категории, заказы, позиции заказов и т.п.).
+## Architecture
+- **Next.js** is responsible for the user interface, page routing, and interaction with the API.
+- **PHP REST API** implements business logic and provides endpoints for products, categories, cart, orders, and authorization.
+- **MySQL** stores business entities (users, products, categories, orders, order items, etc.).
 
 ---
 
-## Структура репозитория
+## Repository structure
 
 ```
 /
-  frontend/              # Next.js приложение
+  frontend/              # Next.js application
   backend/               # PHP REST API
-  database/              # SQL: схема/дампы/миграции/сиды
+  database/              # SQL: schema/dumps/migrations/seeds
   README.md
 ```
 
 ---
 
-## Требования
-- Node.js 18+ (рекомендуется 20+)
+## Requirements
+- Node.js 18+ (recommended 20+)
 - npm / pnpm / yarn
-- PHP 7.4+ (или 8.x)
+- PHP 7.4+ (or 8.x)
 - MySQL 5.7+ / 8.x
-- (Опционально) Composer
-- (Для деплоя) Nginx/Apache + PHP-FPM
+- (Optional) Composer
+- (For deployment) Nginx/Apache + PHP-FPM
 
 ---
 
-## Запуск проекта
+## Running the project
 
-### 1) База данных (MySQL)
-1. Создайте базу данных:
+### 1) Database (MySQL)
+1. Create a database:
    ```sql
    CREATE DATABASE riga_shop
    CHARACTER SET utf8mb4
    COLLATE utf8mb4_unicode_ci;
    ```
 
-2. Импортируйте SQL:
+2. Import SQL:
    ```bash
    mysql -u root -p riga_shop < database/schema.sql
    ```
@@ -91,57 +91,57 @@
 ---
 
 ### 2) Backend (PHP API)
-1. Перейдите в папку backend:
+1. Go to the backend folder:
    ```bash
    cd backend
    ```
 
-2. Настройте конфигурацию (вариант A — `.env`, вариант B — `config.php`):
-   - создайте `.env` на основе примера ниже **или**
-   - заполните значения в конфигурационном файле проекта.
+2. Configure settings (option A — `.env`, option B — `config.php`):
+   - create `.env` based on the example below **or**
+   - fill in the values in the project configuration file.
 
-3. Установите зависимости (если используется Composer):
+3. Install dependencies (if Composer is used):
    ```bash
    composer install
    ```
 
-4. Запустите backend:
-   - Встроенный сервер PHP (для разработки):
+4. Start the backend:
+   - PHP built-in server (for development):
      ```bash
      php -S 127.0.0.1:8000 -t public
      ```
-   - Или через Nginx/Apache (рекомендуется для продакшена).
+   - Or via Nginx/Apache (recommended for production).
 
-Проверка доступности:
-- `http://127.0.0.1:8000/` (или `/api/...` — зависит от маршрутизации)
-- если есть health-эндпоинт: `GET /health`
+Availability check:
+- `http://127.0.0.1:8000/` (or `/api/...` — depending on routing)
+- if there is a health endpoint: `GET /health`
 
 ---
 
 ### 3) Frontend (Next.js)
-1. Перейдите в папку frontend:
+1. Go to the frontend folder:
    ```bash
    cd frontend
    ```
 
-2. Установите зависимости:
+2. Install dependencies:
    ```bash
    npm install
    ```
 
-3. Создайте файл `.env.local` и укажите URL API (пример ниже).
+3. Create a `.env.local` file and specify the API URL (example below).
 
-4. Запустите dev-сервер:
+4. Start the dev server:
    ```bash
    npm run dev
    ```
 
-Откройте в браузере:
+Open in browser:
 - `http://localhost:3000`
 
 ---
 
-## Переменные окружения
+## Environment variables
 
 ### Frontend: `frontend/.env.local`
 ```env
@@ -150,7 +150,7 @@ NEXTAUTH_URL=http://localhost:3000
 NEXTAUTH_SECRET=****
 ```
 
-### Backend: `backend/.env` (пример)
+### Backend: `backend/.env` (example)
 ```env
 APP_ENV=local
 APP_URL=http://127.0.0.1:8000
@@ -167,18 +167,18 @@ UPLOAD_DIR=storage/uploads
 
 ---
 
-## Роли и доступ
-Типовая модель:
-- `USER` — работа с каталогом, корзиной, оформление заказа, просмотр истории заказов.
-- `ADMIN` — управление товарами/категориями/заказами (если реализовано).
+## Roles and access
+Typical model:
+- `USER` — working with the catalog, cart, placing an order, viewing order history.
+- `ADMIN` — managing products/categories/orders (if implemented).
 
-Авторизация зависит от реализации:
-- сессии/NextAuth
+Authorization depends on the implementation:
+- sessions/NextAuth
 
 ---
 
 ## API
-Ниже — ориентировочные группы эндпоинтов:
+Below are approximate endpoint groups:
 
 - **Auth**
   - `POST /auth/register`
@@ -212,16 +212,16 @@ UPLOAD_DIR=storage/uploads
 
 ---
 
-## Скрипты и команды
+## Scripts and commands
 
 ### Frontend
 ```bash
-npm run dev      # запуск в разработке
-npm run build    # сборка production
-npm run start    # запуск production сборки
+npm run dev      # start in development
+npm run build    # build production
+npm run start    # start production build
 ```
 
-### Backend (примеры)
+### Backend (examples)
 ```bash
 php -S 127.0.0.1:8000 -t public
 composer install
@@ -230,14 +230,14 @@ composer dump-autoload
 
 ---
 
-## Сборка и деплой
-Рекомендации для продакшена:
-- Использовать **Nginx/Apache + PHP-FPM** для backend.
-- Собрать Next.js:
+## Build and deploy
+Recommendations for production:
+- Use **Nginx/Apache + PHP-FPM** for backend.
+- Build Next.js:
   ```bash
   npm run build
   npm run start
   ```
-- Настроить права на папку загрузок (`UPLOAD_DIR`) и ограничить доступ к служебным файлам.
+- Configure permissions for the upload folder (`UPLOAD_DIR`) and restrict access to service files.
 
 ---
